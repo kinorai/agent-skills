@@ -30,7 +30,7 @@ queryClient.setQueryData(chatQuery(roomId).queryKey, (d) =>
 
 Dedupe by message id when flattening, because an optimistic message and its server echo can both land.
 
-## TanStack Virtual (virtual-core ≥ 3.17.5; prefer the latest 3.17.x)
+## TanStack Virtual (virtual-core ≥ 3.16; take the latest, anchoring fixes keep landing)
 
 ```tsx
 const messages = useMemo(() => dedupeById(data.pages.flatMap((p) => p.items)), [data])

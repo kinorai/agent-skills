@@ -19,10 +19,9 @@ with T3 Code Orchestrator V2 tools:
   really theirs.
 
 **Lane work goes to workers.** The coordinator plans, dispatches, checks and
-reports, which keeps its context small and its view of the work honest. A fix
-of a few lines found while checking a lane, it may make itself in that lane's
-worktree and then re-run the lane's check. Anything larger goes to a new
-worker. It never edits this thread's own checkout.
+reports, which keeps its context small and its view of the work honest. The one
+exception is a fix of a few lines found while checking a lane (step 5). It never
+edits this thread's own checkout.
 
 ```
 user ──► coordinator (this thread)
@@ -173,8 +172,12 @@ A worker's report is a claim. Before you mark a lane `done`:
    worktree and review the diff.
 3. Compare the result with the lane's scope in the plan.
 
-If something is missing or wrong, start a **new** `delegate_task` with a
-targeted brief: what is missing, where, and the evidence, with the lane's
+If something is missing or wrong and the fix is a few lines, make it yourself
+in the lane's worktree, once no checker is running there: commit it on the
+lane branch, re-run the lane's check, and record the new head SHA. A fresh
+worker would re-read the whole context for the same result.
+
+Anything larger gets a **new** `delegate_task` with a targeted brief: what is missing, where, and the evidence, with the lane's
 branch as its **Base** so it builds on the lane's commits. Its branch then
 replaces the lane's branch in the plan. Do not send follow-ups to a finished
 worker.
@@ -220,7 +223,8 @@ When every lane is `done` or dropped:
 
 ## Hard rules
 
-- No lane work in the coordinator thread, and no edits to its own checkout.
+- No lane work in the coordinator thread beyond step 5's few-line fix, and no
+  edits to its own checkout.
 - Workers that change files always get their own worktree.
 - Every lane is proved by a check the coordinator saw, not by the worker's
   summary.
