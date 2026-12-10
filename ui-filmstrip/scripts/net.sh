@@ -6,7 +6,7 @@
 set -e
 case "$1" in
   start)
-    docker run -d --rm --name ui-filmstrip-toxi --network host ghcr.io/shopify/toxiproxy:latest >/dev/null
+    docker run -d --rm --name ui-filmstrip-toxi --network host ghcr.io/shopify/toxiproxy:2.13.0@sha256:5d3dae09bc185dcc5ff6cf43abf6062a4a720aff0c4306a471e773acdcd107aa >/dev/null
     i=0
     until curl -sf localhost:8474/version >/dev/null; do
       i=$((i + 1)); [ "$i" -lt 30 ] || { echo "Toxiproxy did not answer on :8474" >&2; exit 1; }

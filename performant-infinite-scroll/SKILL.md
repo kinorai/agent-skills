@@ -26,7 +26,7 @@ Virtualization has real costs. Ctrl+F can't find unmounted rows. Screen readers 
 
 **Choosing a virtualizer:**
 
-- **TanStack Virtual (`@tanstack/react-virtual`)**: the default. It's headless, the most widely used, and actively maintained. Since virtual-core 3.17 it also does end-anchored chat (`anchorTo: 'end'`, `followOnAppend`) and restoration snapshots (`takeSnapshot` / `initialMeasurementsCache`). Older comparison tables, including virtua's README, still say it can't. Pin a recent 3.17.x, because the chat anchoring got several fixes in September 2026.
+- **TanStack Virtual (`@tanstack/react-virtual`)**: the default. It's headless, the most widely used, and actively maintained. It also does restoration snapshots (`takeSnapshot` / `initialMeasurementsCache`, virtual-core 3.15) and end-anchored chat (`anchorTo: 'end'`, `followOnAppend`, 3.16). Older comparison tables, including virtua's README, still say it can't. The chat anchoring still gets fixes in most releases (3.19.x, 3.20.0 in December 2026), so take the latest `@tanstack/virtual-core` rather than pinning an older minor.
 - **virtua**: pick it when you want a component instead of a hook (`<VList>`, `<WindowVirtualizer>`), the least code, or Server Components rendered as rows (the only one that supports that directly).
 - **react-virtuoso**: pick it when you need grouped sticky headers, a real `<table>` (`TableVirtuoso`) or masonry out of the box.
 - **Avoid** `react-virtualized` (unmaintained) and tutorials using react-window **v1** APIs (`FixedSizeList`, `VariableSizeList`). react-window v2 has a different API and is fine for fixed-height rows only.
