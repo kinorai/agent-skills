@@ -18,9 +18,11 @@ with T3 Code Orchestrator V2 tools:
 - It sends the user short status updates and only the decisions that are
   really theirs.
 
-**The coordinator never edits code in this thread.** It plans, dispatches,
-checks and reports. When a fix is needed, a worker makes it. This keeps the
-coordinator's context small and its view of the work honest.
+**Lane work goes to workers.** The coordinator plans, dispatches, checks and
+reports, which keeps its context small and its view of the work honest. A fix
+of a few lines found while checking a lane, it may make itself in that lane's
+worktree and then re-run the lane's check. Anything larger goes to a new
+worker. It never edits this thread's own checkout.
 
 ```
 user ──► coordinator (this thread)
@@ -218,7 +220,7 @@ When every lane is `done` or dropped:
 
 ## Hard rules
 
-- No code edits in the coordinator thread.
+- No lane work in the coordinator thread, and no edits to its own checkout.
 - Workers that change files always get their own worktree.
 - Every lane is proved by a check the coordinator saw, not by the worker's
   summary.

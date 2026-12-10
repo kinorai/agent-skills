@@ -17,15 +17,16 @@ A collection of reusable skills for Claude Code — portable across any project 
 Clone the repo and symlink the skills you want into `~/.claude/skills/`:
 
 ```bash
-git clone git@github.com:kinorai/agent-skills.git ~/perso/agent-skills
+git clone https://github.com/kinorai/agent-skills.git ~/agent-skills
 
 # Symlink individual skills
-ln -sf ~/perso/agent-skills/helm-generic-checklist ~/.claude/skills/helm-generic-checklist
+ln -sf ~/agent-skills/helm-generic-checklist ~/.claude/skills/helm-generic-checklist
 ```
 
 ## Usage
 
-Skills are automatically triggered by Claude Code based on context. You can also reference them explicitly in conversation.
+Most skills trigger from context, and you can also name them in conversation.
+`ship` and `t3-coordinator` run only when you type their command.
 
 ## Contributing
 
