@@ -6,7 +6,8 @@
 # A job's run is its last merged PR labelled night:<id>. Older runs, from
 # before the labels, are the last merged PR with no night: label whose title
 # starts with "night:" and matches the job's keywords.
-# Needs gh (signed in), jq and git. Run it from inside the repo.
+# Needs gh (signed in), jq and git. Run it from inside the repo; its GitHub
+# remote must be named origin.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -22,10 +23,11 @@ older="$(gh pr list --state merged --limit 300 --search 'night: in:title' \
 # "## <id>", then its "- keywords: `<regex>`" line.
 awk '/^## /{id=$2} /^- keywords: `/{match($0, /`[^`]*`/); print id "\t" substr($0, RSTART+1, RLENGTH-2)}' "$jobs" |
 while IFS=$'\t' read -r id keywords; do
-  labelled="$(gh pr list --state merged --limit 1 --label "night:$id" \
+  # gh lists by creation date, not merge date: sort by mergedAt below.
+  labelled="$(gh pr list --state merged --limit 100 --label "night:$id" \
     --json number,mergedAt,mergeCommit)"
   hit="$(jq -r --argjson labelled "$labelled" --arg kw "$keywords" '
-    ($labelled | first)
+    ($labelled | sort_by(.mergedAt) | last)
     // (map(select(
           ([.labels[]?.name | select(startswith("night:"))] | length) == 0
           and (.title | test("^night:"; "i"))
