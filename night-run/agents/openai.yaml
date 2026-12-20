@@ -1,0 +1,6 @@
+interface:
+  short_description: "Pick audit jobs and start an unattended night run"
+  default_prompt: "Use $night-run to pick this repo's due audit jobs and run them overnight."
+
+policy:
+  allow_implicit_invocation: false
