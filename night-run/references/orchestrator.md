@@ -20,7 +20,10 @@ watching. Ask nothing until the report at the end.
   in the main checkout, where other sessions keep their work. You read
   (`gh`, `git fetch`, `git log`) and you merge. A rebase, a migration
   renumbering or a fix-forward is a new child, working on that branch in
-  its own worktree.
+  its own worktree. The branch may still be checked out in the first
+  child's worktree, where git refuses a second checkout: the new child
+  starts from `git switch --detach origin/<branch>` and pushes with
+  `git push --force-with-lease origin HEAD:<branch>`.
 - **Memory:** before each launch, read how much memory is free for agents
   ({{MEMORY_CHECK}}). Launch when 4 GiB or more is available.
   - If less is free and one of your jobs runs, wait for it.
@@ -158,7 +161,9 @@ watching. Ask nothing until the report at the end.
 
 - A job starts only after the previous job's PR is merged, or it ended with
   no PR, or its PR was left open. That way every job builds on the last.
-- untangle, if picked, runs alongside from the start, with no PR.
+- untangle, if picked, runs alongside from the start, with no PR. If it
+  is still running when zero-debt, design or architecture is due, wait for
+  its findings before that job starts.
 - Sequence: {{SEQUENCE}}.
 
 ## Jobs

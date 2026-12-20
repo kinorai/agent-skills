@@ -19,7 +19,8 @@ step has a **Done when** line; reach it before moving on.
 Arguments: `$ARGUMENTS` (a client that does not substitute it passes them
 as the plain text after the command).
 
-- Job ids (from `references/jobs.md`) pick the jobs and skip step 4.
+- Job ids (from `references/jobs.md`) pick the jobs and skip step 4. If
+  one is not a job id, say so, list the ids, and ask step 4 instead.
 - `--no-merge` sets the merge mode and skips that question.
 
 ## 1. Find the tools
@@ -186,8 +187,10 @@ scheduled run):
        rebases the branch and runs `git push --force-with-lease`. A rebase
        with conflicts needs green CI and the review again. A clean rebase
        needs only green CI again.
-     - Merge with the repo's merge method. Never squash unless the repo says
-       so.
+     - Merge with the repo's merge method, as
+       `gh pr merge <n> -R <owner/name>`. Never squash unless the repo says
+       so. With `-R`, gh works on GitHub only and leaves alone the local
+       branch, which a child's worktree may still hold.
      - After each merge, read the default branch's CI and its logs for
        errors, warnings and flaky tests. Then check the release and the
        deploy's logs as the repo facts say.
